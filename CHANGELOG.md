@@ -7,6 +7,19 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [25.104.8-M1] - 2026-12-04
+### Changed
+- Updated the parent `platform-libraries-parent-pom` to 25.104.8-M1, which brings:
+  - event-store 25.104.8-M1: streams no longer get stuck in `stream_buffer` when an event is redelivered after it has
+    been processed ([PEG-3274](https://hmcts.atlassian.net/browse/PEG-3274))
+  - framework 25.104.8: guava 33.8.0-jre ([CVE-2026-102554](https://www.cve.org/CVERecord?id=CVE-2026-102554)) and
+    org.json 20260814 ([CVE-2026-59171](https://www.cve.org/CVERecord?id=CVE-2026-59171))
+    ([PEG-3763](https://hmcts.atlassian.net/browse/PEG-3763))
+  - common-bom 25.104.7-M1: the Jakarta SAAJ and JAX-WS versions that CXF 4 needs
+    ([PEG-3749](https://hmcts.atlassian.net/browse/PEG-3749))
+  - parent-pom 25.104.7-M1: the latest-version enforcer rules compare only with releases on the same Java line
+    ([PEG-3754](https://hmcts.atlassian.net/browse/PEG-3754))
+
 ## [25.104.7] - 2026-11-09
 ### Changed
 - Updated the parent `platform-libraries-parent-pom` to 25.104.7, which brings `common-bom` 25.104.6, `file-service`
