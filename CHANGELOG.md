@@ -7,12 +7,17 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
-## [17.104.7-M1] - 2026-12-02
+## [17.104.7] - 2026-12-14
+### Fixed
+- Update platform-libraries to 17.104.7, with event-store 17.104.4: a stream no longer gets stuck in `stream_buffer`
+  when processing fails after an event's processing has committed, and draining the buffer always starts from the
+  stream's committed position ([PEG-3274](https://hmcts.atlassian.net/browse/PEG-3274))
+- Update platform-libraries to 17.104.7: in activiti-embedded-rest, Activiti timers that are already due now fire
+  straight away instead of about 5 seconds late, because listeners for a committed transaction now run once the
+  transaction has really committed
 ### Changed
-- Update platform-libraries to 17.104.7-M1, with event-store 17.104.4-M1: a stream no longer gets stuck in
-  `stream_buffer` when processing fails after an event's processing has committed, and draining the buffer always
-  starts from the stream's committed position ([PEG-3274](https://hmcts.atlassian.net/browse/PEG-3274)); and
-  parent-pom 17.10.15-M1, whose latest-interface enforcer rule compares only with releases on the same Java line
+- Update platform-libraries to 17.104.7, with parent-pom 17.104.7 (Java 17 parent-pom versions now follow the 17.104.x
+  numbering), whose latest-interface enforcer rule compares only with releases on the same Java line
   ([PEG-3754](https://hmcts.atlassian.net/browse/PEG-3754))
 
 ## [17.104.6] - 2026-11-03
