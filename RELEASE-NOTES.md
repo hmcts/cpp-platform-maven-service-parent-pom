@@ -4,10 +4,13 @@ The latest framework release for each Java line. `service-parent-pom` is the par
 new version here brings in the whole framework and platform chain underneath it. For the full history, see the
 [CHANGELOG](CHANGELOG.md).
 
-| Java line | Latest release | Branch |
-|---|---|---|
-| Java 17 | [17.104.7](#java-17-171047---2026-12-14) | `release/17.104.x` |
-| Java 25 | 25.104.8 (release notes to follow) | `release/25.104.x` |
+`service-parent-pom` and `cpp-platform-core-domain` are released together: always move to both, using the
+core-domain version listed against the service-parent-pom release.
+
+| Java line | service-parent-pom | core-domain (`coredomain.version`) | Branch |
+|---|---|---|---|
+| Java 17 | [17.104.7](#java-17-171047---2026-12-14) | 17.104.7 | `release/17.104.x` |
+| Java 25 | 25.104.8 (release notes to follow) | 25.104.8 | `release/25.104.x` |
 
 ## Java 17: 17.104.7 - 2026-12-14
 
@@ -15,7 +18,7 @@ Replaces 17.104.6.
 
 ### How to upgrade
 
-Change your context's parent to:
+Change your context's parent and core domain together:
 
 ```xml
 <parent>
@@ -25,7 +28,11 @@ Change your context's parent to:
 </parent>
 ```
 
-and move to the matching core domain, `cpp-platform-core-domain` 17.104.7. No code or configuration changes are needed.
+```xml
+<coredomain.version>17.104.7</coredomain.version>
+```
+
+No code or configuration changes are needed.
 
 ### What's in it
 
@@ -69,6 +76,7 @@ build because a newer Java 25 release exists.
 
 | Project | Version |
 |---|---|
+| core-domain (released with this version) | 17.104.7 |
 | platform-libraries | 17.104.7 |
 | parent-pom | 17.104.7 (Java 17 parent-pom versions now follow the 17.104.x numbering; previously 17.10.x) |
 | event-store | 17.104.4 |
