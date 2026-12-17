@@ -7,6 +7,12 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+## [17.104.8] - 2026-12-17
+### Fixed
+- Update platform-libraries to 17.104.8, with framework 17.104.2 and event-store 17.104.5: event listeners no longer
+  lose viewstore updates when two JMS deliveries take turns draining the same stream
+  ([PEG-3778](https://hmcts.atlassian.net/browse/PEG-3778))
+
 ## [17.104.7] - 2026-12-14
 ### Fixed
 - Update platform-libraries to 17.104.7, with event-store 17.104.4: a stream no longer gets stuck in `stream_buffer`

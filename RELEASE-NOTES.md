@@ -9,7 +9,7 @@ core-domain version listed against the service-parent-pom release.
 
 | Java line | service-parent-pom | core-domain (`coredomain.version`) | Branch |
 |---|---|---|---|
-| Java 17 | [17.104.7](#java-17-171047---2026-12-14) | 17.104.7 | `release/17.104.x` |
+| Java 17 | [17.104.8](#java-17-171048---2026-12-17) | 17.104.8 | `release/17.104.x` |
 | Java 25 | [25.104.8](#java-25-251048---2026-12-14) | 25.104.8 | `release/25.104.x` |
 
 ## Java 25: 25.104.8 - 2026-12-14
@@ -86,6 +86,55 @@ default; nothing changes unless `micrometer.metrics.exporters` is set to `otlp`.
 | framework | 25.104.9 |
 | framework-libraries | 25.104.8 |
 | file-service | 25.104.6 |
+
+## Java 17: 17.104.8 - 2026-12-17
+
+Replaces 17.104.7. If your context is on an older version, it also brings in everything in
+[17.104.7](#java-17-171047---2026-12-14), including the stuck streams fix.
+
+### How to upgrade
+
+Change your context's parent and core domain together:
+
+```xml
+<parent>
+    <groupId>uk.gov.moj.cpp.common</groupId>
+    <artifactId>service-parent-pom</artifactId>
+    <version>17.104.8</version>
+</parent>
+```
+
+```xml
+<coredomain.version>17.104.8</coredomain.version>
+```
+
+No code or configuration changes are needed.
+
+### What's in it
+
+**No lost viewstore updates when two deliveries drain the same stream**
+([PEG-3778](https://hmcts.atlassian.net/browse/PEG-3778), framework 17.104.2 and event-store 17.104.5)
+
+Since the stuck streams fix in 17.104.7, two JMS deliveries can take turns processing the events of one stream from
+`stream_buffer`. An event listener's EntityManager lasts for the whole delivery, so a delivery that took the stream
+back handed its handler the entities it had cached earlier, without reading them again. Its write then put back the
+old values over the other delivery's changes, with no error. Where a handler deletes and saves an entity again, it
+failed with `EntityExistsException` instead, leaving the stream stuck.
+
+The framework's `EntityManagerFlushInterceptor` now clears the EntityManager after every event, so each event reads
+the viewstore afresh. A new event-store test makes two deliveries take turns on one stream and checks that neither
+loses the other's change. This affects event listeners with event stream self-healing on. Java 25 does not need the
+change: its EntityManagers already start empty for each transaction.
+
+### Versions underneath
+
+| Project | Version |
+|---|---|
+| core-domain (released with this version) | 17.104.8 |
+| platform-libraries | 17.104.8 |
+| parent-pom | 17.104.7 |
+| event-store | 17.104.5 |
+| framework | 17.104.2 |
 
 ## Java 17: 17.104.7 - 2026-12-14
 
